@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  tech-news-app:
+    # 映像檔名稱和標籤
+    image: tech-news-app:latest
+    
+    # 從當前目錄建立映像檔
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # 容器名稱
+    container_name: tech-news-container
+    
+    # 端口映射（本機:容器）
+    ports:
+      - "8501:8501"
+    
+    # 環境變數（從 .env 檔案載入）
+    environment:
+      - NEWS_API_KEY=${NEWS_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    
+    # Volume 掛載（開發模式 - 程式碼即時同步）
+    volumes:
+      - ./app.py:/app/app.py
+      - ./requirements.txt:/app/requirements.txt
+    
+    # 重啟策略
+    restart: unless-stopped
+    
+    # 啟動指令
+    command: streamlit run app.py --server.port=8501 --server.address=0.0.0.0

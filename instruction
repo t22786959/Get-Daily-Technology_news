@@ -1,0 +1,35 @@
+# 1. 建立 Image
+docker build -t tech-news-app .
+
+# 2. 執行 Container（記得替換成您的 API 金鑰）
+docker run -d \
+  --name tech-news-container \
+  -p 8501:8501 \
+  -e NEWS_API_KEY="d5c06e4cc39d46f3bcac39205ea5fef9" \
+  -e GEMINI_API_KEY="AIzaSyB-cx00RDVtLZajkb2N0lTmE3jXATUkwkM" \
+  tech-news-app
+
+
+docker run -d \
+  --name tech-news-dev \
+  -p 8501:8501 \
+  -v $(pwd)/app.py:/app/app.py \
+  -e NEWS_API_KEY=d5c06e4cc39d46f3bcac39205ea5fef9 \
+  -e GEMINI_API_KEY=AIzaSyB-cx00RDVtLZajkb2N0lTmE3jXATUkwkM \
+  tech-news-app
+
+
+# 3. 打開瀏覽器訪問
+# http://localhost:8501
+
+
+
+# 先建立 .env 檔案（同上）
+# 然後執行
+docker-compose up -d
+
+# 查看日誌
+docker-compose logs -f
+
+# 停止服務
+docker-compose down
